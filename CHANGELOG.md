@@ -41,7 +41,7 @@ Lịch sử mã nguồn gốc: dự án được dựng từ `../hulako-website`
 ### Kiểm thử
 - Chạy trên bản sao `.local-db`: xoá 8 sản phẩm, 10 phiên bản, 8 liên kết; còn 0 sản phẩm; 3 góc livestream vẫn còn và không còn tham chiếu sản phẩm đã xoá.
 - Typecheck, 13/13 test, build, deploy Production; `/thiet-bi` trả 200.
-- Chưa xoá trên web thật: chủ website tự bấm nút trong admin.
+- ✅ 2026-12-01: theo yêu cầu "Bạn bấm giúp", Claude bấm nút trong Chrome của chủ website. Đã xoá 8 sản phẩm mẫu trên web thật. Còn 1 sản phẩm thật "Đèn livestream softbox cầu BEDIRO HULAKO" (Bản nháp). Có dòng nhật ký `product.delete_samples` chứa bản sao lưu. `/thiet-bi`, `/`, `/goc-livestream`, `/chon-den` đều trả 200.
 
 ### Vấn đề / Rủi ro
 - Sau khi xoá: trang Thiết bị trống, góc livestream mẫu và công cụ "Chọn đèn" chưa gợi ý được sản phẩm cho tới khi có sản phẩm thật và được gắn lại.
