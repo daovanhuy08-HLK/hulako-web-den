@@ -139,7 +139,7 @@ export default async function HomePage() {
             <h2 id="thiet-bi" className="h-section">Thiết bị tiêu biểu</h2>
             <Link href="/thiet-bi" className="inline-flex items-center gap-1 font-semibold text-brand-dark hover:underline">Xem danh mục <Icon name="arrow" size={18} /></Link>
           </div>
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">{products.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+          <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-6">{products.map((p) => <ProductCard key={p.id} p={p} />)}</div>
         </section>
       )}
 

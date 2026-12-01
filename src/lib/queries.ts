@@ -68,6 +68,7 @@ export async function getTopic(slug: string) {
 export type ProductCard = {
   id: string; slug: string; name: string; summary: string; useCases: string[]; status: string;
   categoryName: string | null; categorySlug: string | null; image: { url: string; alt: string } | null; isSample: boolean;
+  price: number | null; priceOriginal: number | null; rating: number | null; soldLabel: string; badge: string; promo: string;
 };
 
 export async function listProductCards(opts: { category?: string; useCase?: string; page?: number; pageSize?: number; ids?: string[]; featured?: boolean } = {}): Promise<ProductCard[]> {
@@ -101,6 +102,7 @@ export async function listProducts(opts: { category?: string; useCase?: string; 
       id: p.id, slug: p.slug, name: p.name, summary: p.summary, useCases: p.useCases, status: p.status,
       categoryName: c?.name ?? null, categorySlug: c?.slug ?? null, isSample: p.isSample,
       image: first ? { url: first.images[0].url, alt: first.images[0].alt } : null,
+      price: p.price, priceOriginal: p.priceOriginal, rating: p.rating, soldLabel: p.soldLabel, badge: p.badge, promo: p.promo,
     };
   });
   return { items, page, pageSize: size, total: Number(total) };

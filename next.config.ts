@@ -11,7 +11,11 @@ const config: NextConfig = {
   // PGlite chỉ dùng khi dev local, không đóng gói vào bundle
   serverExternalPackages: ["@electric-sql/pglite"],
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
+      // Ảnh sản phẩm lấy từ gian hàng Shopee của HULAKO (CDN ảnh của Shopee)
+      { protocol: "https", hostname: "*.susercontent.com" },
+    ],
   },
   async headers() {
     return [

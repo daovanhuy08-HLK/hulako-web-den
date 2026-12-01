@@ -60,7 +60,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: SP 
 
       {/* Điện thoại: pill danh mục (ảnh 002) */}
       <ul className="-mx-1 mt-5 flex gap-2.5 overflow-x-auto px-1 pb-1 lg:hidden" aria-label="Danh mục">
-        <li><Link href={qs({ ...params, danh_muc: undefined })} className={`chip ${!category ? "chip-active" : ""}`}>Tất cả</Link></li>
+        <li><Link href={qs({ ...params, danh_muc: undefined })} className={`chip whitespace-nowrap ${!category ? "chip-active" : ""}`}>Tất cả</Link></li>
         {categories.map((c) => <li key={c.id}><Link href={qs({ ...params, danh_muc: c.slug })} className={`chip whitespace-nowrap ${category === c.slug ? "chip-active" : ""}`}>{c.name}</Link></li>)}
       </ul>
 
@@ -91,7 +91,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: SP 
             {hasFilter && <Link href="/thiet-bi" className="font-semibold text-brand-dark underline lg:hidden">Xoá bộ lọc</Link>}
           </div>
           {data.items.length ? (
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">{data.items.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-4 2xl:grid-cols-5">{data.items.map((p) => <ProductCard key={p.id} p={p} />)}</div>
           ) : (
             <EmptyState title="Chưa có thiết bị phù hợp bộ lọc này">
               <p>Thử bỏ bớt điều kiện lọc hoặc để HULAKO gợi ý bộ đèn cho phòng của bạn.</p>

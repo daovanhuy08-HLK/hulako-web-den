@@ -66,18 +66,41 @@ export function ArrowBox() {
   return <span aria-hidden className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand text-white transition group-hover:bg-brand-dark"><Icon name="arrow" size={20} stroke={2.4} /></span>;
 }
 
-export type ProductCardData = { slug: string; name: string; summary: string; categoryName: string | null; useCases: string[]; image: { url: string; alt: string } | null; isSample?: boolean; status?: string };
+export type ProductCardData = { slug: string; name: string; summary: string; categoryName: string | null; useCases: string[]; image: { url: string; alt: string } | null; isSample?: boolean; status?: string;
+  price?: number | null; priceOriginal?: number | null; rating?: number | null; soldLabel?: string; badge?: string; promo?: string };
 
+const vnd = (n: number) => `${n.toLocaleString("vi-VN")}₫`;
+
+/** Thẻ sản phẩm kiểu sàn TMĐT (Shopee): ảnh vuông, nhãn + tên 2 dòng, giá + % giảm, ưu đãi, sao + đã bán.
+ *  Mục nào chủ website không nhập (giá, sao, đã bán…) thì không hiện — không bịa số. */
 export function ProductCard({ p }: { p: ProductCardData }) {
+  const off = p.price != null && p.priceOriginal != null && p.priceOriginal > p.price ? Math.round((1 - p.price / p.priceOriginal) * 100) : 0;
   return (
-    <Link href={`/thiet-bi/${p.slug}`} className="card group block overflow-hidden transition hover:border-brand hover:shadow-card">
+    <Link href={`/thiet-bi/${p.slug}`} className="group flex flex-col overflow-hidden rounded-[6px] border border-line bg-white transition hover:-translate-y-0.5 hover:border-brand hover:shadow-card">
       <div className="relative">
-        <Cover src={p.image?.url} alt={p.image?.alt ?? p.name} ratio="aspect-[3/2]" sizes="(max-width: 640px) 50vw, 30vw" />
-        {p.isSample && <span className="absolute left-3 top-3 rounded-md bg-white/90 px-2 py-0.5 text-xs font-semibold text-ink-soft">Ảnh minh họa</span>}
+        <Cover src={p.image?.url} alt={p.image?.alt ?? p.name} ratio="aspect-square" sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 20vw" className="bg-white" />
+        {p.isSample && <span className="absolute left-2 top-2 rounded bg-white/90 px-1.5 py-0.5 text-[11px] font-semibold text-ink-soft">Ảnh minh họa</span>}
       </div>
-      <div className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
-        <h3 className="text-[17px] font-semibold leading-snug sm:text-[19px]">{p.name}</h3>
-        <ArrowBox />
+      <div className="flex flex-1 flex-col gap-1.5 p-2.5 sm:p-3">
+        <h3 className="line-clamp-2 min-h-[2.6em] text-[14px] leading-[1.3] text-ink sm:text-[15px]">
+          {p.badge && <span className="mr-1 inline-block rounded-sm bg-brand px-1 py-px align-[1px] text-[11px] font-semibold leading-tight text-white">{p.badge}</span>}
+          {p.name}
+        </h3>
+        {p.price != null ? (
+          <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+            <span className="text-[16px] font-semibold text-brand-dark sm:text-[17px]">{vnd(p.price)}</span>
+            {off > 0 && <span className="rounded-sm bg-brand-soft px-1 text-[12px] font-semibold text-brand-dark">-{off}%</span>}
+          </p>
+        ) : (
+          <p className="text-[13px] font-semibold text-brand-dark">Xem giá trên Shopee / TikTok Shop</p>
+        )}
+        {p.promo && <span className="w-fit rounded-sm border border-brand px-1.5 py-px text-[11.5px] text-brand-dark">{p.promo}</span>}
+        {(p.rating != null || p.soldLabel) && (
+          <p className="mt-auto flex items-center gap-2 pt-1 text-[12.5px] text-ink-muted">
+            {p.rating != null && <span className="inline-flex items-center gap-0.5 rounded-sm bg-[#FFF8E1] px-1.5 py-px font-semibold text-ink"><span className="text-[#F5A623]" aria-hidden>★</span>{p.rating.toFixed(1)}</span>}
+            {p.soldLabel && <span>{p.soldLabel} đã bán</span>}
+          </p>
+        )}
       </div>
     </Link>
   );

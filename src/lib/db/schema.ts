@@ -137,6 +137,13 @@ export const products = pgTable("products", {
   featured: boolean("featured").notNull().default(false),
   sortOrder: integer("sort_order").notNull().default(0),
   searchText: text("search_text").notNull().default(""),
+  // Hiển thị kiểu Shopee trên thẻ sản phẩm — chủ website nhập theo số thật trên sàn; để trống thì không hiện
+  price: integer("price"), // giá bán (đồng)
+  priceOriginal: integer("price_original"), // giá gốc trước giảm (đồng) → tự tính % giảm
+  rating: real("rating"), // số sao (vd 4.9)
+  soldLabel: text("sold_label").notNull().default(""), // vd "9k+", "752"
+  badge: text("badge").notNull().default(""), // nhãn góc tên, vd "Yêu thích"
+  promo: text("promo").notNull().default(""), // ưu đãi, vd "Mua để nhận quà"
   version: integer("version").notNull().default(1),
   createdAt: createdAt(),
   updatedAt: updatedAt(),

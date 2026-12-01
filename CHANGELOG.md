@@ -27,6 +27,26 @@ Lịch sử mã nguồn gốc: dự án được dựng từ `../hulako-website`
 ### Bước tiếp theo
 - Khi cần: `node tools/set-admin-password.mjs` (website thật).
 
+## [2026-12-01] — Thẻ sản phẩm kiểu Shopee, menu "Tất cả sản phẩm", sửa ảnh Shopee bị lỗi
+
+### Đã làm
+- Menu quản trị "Thiết bị" đổi thành **"Tất cả sản phẩm"** (`src/app/admin/(panel)/layout.tsx`).
+- **Thẻ sản phẩm kiểu Shopee** (`ProductCard` trong `src/components/ui.tsx`):
+  - Ảnh vuông, nhãn (vd "Yêu thích") + tên 2 dòng, giá cam + % giảm tự tính, ô ưu đãi, ★ sao + "đã bán".
+  - Mục nào chưa nhập thì ẩn. Chưa có giá thì hiện "Xem giá trên Shopee / TikTok Shop".
+  - Giữ màu cam thương hiệu thay cho đỏ của Shopee.
+- Lưới: trang Thiết bị 2 cột (điện thoại) → 3 → 4 → 5 cột (màn rất rộng); trang chủ 2 → 3 → 6.
+- Bảng `products` thêm `price`, `price_original`, `rating`, `sold_label`, `badge`, `promo` (migration `drizzle/0005_product_shopee_fields.sql`).
+  - Form sửa sản phẩm có khung "Hiển thị kiểu Shopee". Gõ được "1.955.000"; kiểm tra giá gốc ≥ giá bán, sao trong 0–5.
+- **Sửa lỗi ảnh:** ảnh sản phẩm thật lấy từ CDN Shopee (`down-vn.img.susercontent.com`) bị `/_next/image` trả 400 vì chưa nằm trong `images.remotePatterns`. Đã thêm `*.susercontent.com` (`next.config.ts`).
+- Nút "Tất cả" ở trang Thiết bị (điện thoại) không còn bị xuống dòng.
+
+### Kiểm thử
+- Typecheck, 13/13 test, build đạt.
+- Local (giá/sao thử trên sản phẩm mẫu ở `.local-db`): thẻ hiển thị đúng trên máy tính và điện thoại; không có lỗi console.
+- Production: ảnh Shopee qua `/_next/image` từ 400 thành 200; `/thiet-bi` trả 200.
+- Sản phẩm thật chưa có giá/sao/đã bán: chủ website nhập trong admin.
+
 ## [2026-12-01] — Nút xoá tất cả sản phẩm mẫu (để đăng lại sản phẩm thật)
 
 ### Đã làm

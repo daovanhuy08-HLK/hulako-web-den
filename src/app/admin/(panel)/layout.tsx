@@ -18,7 +18,7 @@ const NAV: (NavItem & { perm?: Perm[] })[] = [
   { href: "/admin", label: "Tổng quan", icon: "home", group: "_" },
   { href: "/admin/content", label: "Nội dung", icon: "file", group: "Nội dung", perm: ["content.edit"] },
   { href: "/admin/content/calendar", label: "Lịch xuất bản", icon: "calendar", group: "Nội dung", perm: ["content.edit"] },
-  { href: "/admin/products", label: "Thiết bị", icon: "layers", group: "Sản phẩm", perm: ["product.edit"] },
+  { href: "/admin/products", label: "Tất cả sản phẩm", icon: "layers", group: "Sản phẩm", perm: ["product.edit"] },
   { href: "/admin/setups", label: "Góc livestream", icon: "play", group: "Sản phẩm", perm: ["setup.edit"] },
   { href: "/admin/media", label: "Thư viện ảnh", icon: "image", group: "Sản phẩm", perm: ["media.edit"] },
   { href: "/admin/support", label: "Tư vấn & Hỏi đáp", icon: "headset", group: "Khách hàng", perm: ["lead.view", "faq.edit"] },

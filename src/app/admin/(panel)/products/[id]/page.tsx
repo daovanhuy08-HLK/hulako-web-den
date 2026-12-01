@@ -57,6 +57,17 @@ export default async function EditProduct({ params }: { params: Promise<{ id: st
                 <MarkdownField label="Nội dung chi tiết (hướng dẫn, lưu ý)" name="body" defaultValue={p?.body} rows={8} />
               </div>
             </Panel>
+            <Panel title="Hiển thị kiểu Shopee (thẻ sản phẩm)">
+              <p className="mb-4 text-sm text-ink-muted">Nhập đúng số đang hiện trên Shopee. Ô nào để trống thì thẻ sản phẩm không hiện mục đó. Không ghi số ước đoán.</p>
+              <div className="grid gap-4 md:grid-cols-3">
+                <Field label="Giá bán (đ)" name="price" defaultValue={p?.price != null ? p.price.toLocaleString("vi-VN") : ""} placeholder="vd 269.000" />
+                <Field label="Giá gốc (đ)" name="priceOriginal" defaultValue={p?.priceOriginal != null ? p.priceOriginal.toLocaleString("vi-VN") : ""} placeholder="vd 489.000" hint="Tự tính % giảm" />
+                <Field label="Số sao" name="rating" defaultValue={p?.rating ?? ""} placeholder="vd 4.9" />
+                <Field label="Đã bán" name="soldLabel" defaultValue={p?.soldLabel} placeholder="vd 9k+" />
+                <Field label="Nhãn trước tên" name="badge" defaultValue={p?.badge} placeholder="vd Yêu thích" />
+                <Field label="Ưu đãi" name="promo" defaultValue={p?.promo} placeholder="vd Mua để nhận quà" />
+              </div>
+            </Panel>
             {p && (
               <Panel title="Phiên bản" actions={<Link href={`/admin/products/${p.id}/variants/new`} className="btn-outline btn-sm"><Icon name="plus" /> Thêm phiên bản</Link>}>
                 <div className="overflow-x-auto">

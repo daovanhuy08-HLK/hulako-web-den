@@ -26,6 +26,7 @@ export async function saveProduct(fd: FormData) {
       name, slug, status, summary: str(fd, "summary"), body: str(fd, "body"), categoryId: str(fd, "categoryId") || null,
       useCases: fd.getAll("useCases").map(String), featured: fd.get("featured") === "on", sortOrder: num(fd, "sortOrder"),
       isSample: fd.get("isSample") === "on",
+      ...shopeeFields(fd),
     };
     const issues = checkClaims({ "Tên": name, "Mô tả": values.summary, "Nội dung": values.body });
     if (issues.length && status === "public") throw new UserError(`Không thể công khai: ${issues.map((i) => `“${i.match}” — ${i.hint}`).join("; ")}`);
@@ -53,6 +54,17 @@ export async function saveProduct(fd: FormData) {
     revalidatePath(`/thiet-bi/${slug}`); revalidatePath("/thiet-bi"); revalidatePath("/");
     return { ok: true, message: "Đã lưu sản phẩm" };
   });
+}
+
+/** Ô hiển thị kiểu Shopee: số tiền gõ kiểu "1.955.000" hoặc "1955000" đều được; để trống → null */
+function shopeeFields(fd: FormData) {
+  const money = (k: string) => { const v = str(fd, k).replace(/[^\d]/g, ""); return v ? Math.min(2_000_000_000, Number(v)) : null; };
+  const price = money("price"), priceOriginal = money("priceOriginal");
+  if (price != null && priceOriginal != null && priceOriginal < price) throw new UserError("Giá gốc phải lớn hơn hoặc bằng giá bán");
+  const r = str(fd, "rating").replace(",", ".");
+  const rating = r ? Number(r) : null;
+  if (rating != null && (!Number.isFinite(rating) || rating < 0 || rating > 5)) throw new UserError("Số sao từ 0 đến 5 (vd 4.9)");
+  return { price, priceOriginal, rating, soldLabel: str(fd, "soldLabel").slice(0, 20), badge: str(fd, "badge").slice(0, 20), promo: str(fd, "promo").slice(0, 40) };
 }
 
 function parseSpecs(text: string): SpecRow[] {
