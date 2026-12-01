@@ -27,6 +27,25 @@ Lịch sử mã nguồn gốc: dự án được dựng từ `../hulako-website`
 ### Bước tiếp theo
 - Khi cần: `node tools/set-admin-password.mjs` (website thật).
 
+## [2026-12-01] — Nút xoá tất cả sản phẩm mẫu (để đăng lại sản phẩm thật)
+
+### Đã làm
+- Chủ website muốn xoá 8 sản phẩm mẫu ở Thiết bị. Không đọc được `DATABASE_URL` từ Vercel vì biến để chế độ Sensitive (giữ nguyên, không đổi). Vì vậy làm nút trong admin thay cho script.
+- `src/lib/products-cleanup.ts` → `deleteSampleProductsCore()`, chạy trong 1 transaction:
+  - Xoá sản phẩm `is_sample` cùng phiên bản và liên kết mua.
+  - Gỡ id khỏi `setups.variant_ids`, `recommendation_rules.variant_ids`, `revisions.related_product_ids`; `faqs.product_id` = null. Các mục đó giữ nguyên.
+- Action `deleteSampleProducts` (quyền `product.publish`): ghi bản sao lưu đầy đủ (products, variants, channel_links) vào `audit_logs` (`product.delete_samples`) để khôi phục được; revalidate các trang liên quan.
+- Trang `/admin/products`: nút "Xoá N sản phẩm mẫu", có hộp xác nhận, chỉ hiện khi còn sản phẩm mẫu.
+- `tools/xoa-san-pham-mau.mjs`: bản dòng lệnh cho CSDL trên máy (`--local [--dir]`), sao lưu JSON vào `99-Nhap-tam/backup-san-pham-mau/`.
+
+### Kiểm thử
+- Chạy trên bản sao `.local-db`: xoá 8 sản phẩm, 10 phiên bản, 8 liên kết; còn 0 sản phẩm; 3 góc livestream vẫn còn và không còn tham chiếu sản phẩm đã xoá.
+- Typecheck, 13/13 test, build, deploy Production; `/thiet-bi` trả 200.
+- Chưa xoá trên web thật: chủ website tự bấm nút trong admin.
+
+### Vấn đề / Rủi ro
+- Sau khi xoá: trang Thiết bị trống, góc livestream mẫu và công cụ "Chọn đèn" chưa gợi ý được sản phẩm cho tới khi có sản phẩm thật và được gắn lại.
+
 ## [2026-11-27] — Bot Telegram @ceotopbot_bot hai chiều (trả lời mọi tin + lệnh pipeline)
 
 ### Đã làm

@@ -170,3 +170,15 @@ export async function saveSetup(fd: FormData) {
     return { ok: true, message: "Đã lưu mẫu góc live" };
   });
 }
+
+// Xoá TẤT CẢ sản phẩm mẫu — logic ở src/lib/products-cleanup.ts (bản sao lưu ghi vào audit_logs)
+export async function deleteSampleProducts(_fd?: FormData) {
+  return adminAction("product.publish", async (u) => {
+    const { deleteSampleProductsCore } = await import("@/lib/products-cleanup");
+    const r = await deleteSampleProductsCore();
+    if (!r.products.length) throw new UserError("Không còn sản phẩm mẫu nào để xoá.");
+    await audit(u.id, "product.delete_samples", "product", null, { backup: { products: r.products, variants: r.variants, channelLinks: r.links } });
+    for (const p of ["/thiet-bi", "/", "/goc-livestream", "/chon-den", "/sitemap.xml", "/admin/products"]) revalidatePath(p);
+    return { ok: true, message: `Đã xoá ${r.products.length} sản phẩm mẫu, ${r.variants.length} phiên bản, ${r.links.length} liên kết mua. Bản sao lưu nằm trong Lịch sử thay đổi.` };
+  });
+}

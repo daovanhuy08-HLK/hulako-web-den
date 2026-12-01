@@ -4,10 +4,10 @@ import Link from "next/link";
 import { and, asc, eq, ilike, or, sql, type SQL } from "drizzle-orm";
 import { requirePage } from "@/lib/admin-page";
 import { getDb, schema } from "@/lib/db";
-import { ActionForm } from "@/components/admin/ActionForm";
+import { ActionButton, ActionForm } from "@/components/admin/ActionForm";
 import { Badge, Field, PageTitle, Panel, SampleTag, SearchInput, Table, Tabs } from "@/components/admin/ui";
 import { Icon } from "@/components/admin/icons";
-import { saveCategory } from "../../actions/products";
+import { deleteSampleProducts, saveCategory } from "../../actions/products";
 import type { ImageRef } from "@/lib/db/schema";
 
 export const metadata = { title: "Thiết bị" };
@@ -39,6 +39,10 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
       <PageTitle title="Quản lý sản phẩm">
         <Link href="/admin/products/links" className="btn-line"><Icon name="link" /> Kiểm tra liên kết mua</Link>
         <Link href="/admin/products/policies" className="btn-line"><Icon name="file" /> Chính sách</Link>
+        {rows.some((r) => r.p.isSample) && (
+          <ActionButton action={deleteSampleProducts} label={`Xoá ${rows.filter((r) => r.p.isSample).length} sản phẩm mẫu`} icon="trash" className="btn-line text-red-700"
+            confirm="Xoá TẤT CẢ sản phẩm có nhãn “Sản phẩm mẫu” cùng phiên bản và liên kết mua của chúng? Góc livestream, bài viết, hỏi đáp vẫn giữ nguyên (chỉ gỡ liên kết tới sản phẩm đã xoá). Bản sao lưu được lưu trong Lịch sử thay đổi." />
+        )}
         <Link href="/admin/products/new" className="btn-primary"><Icon name="plus" /> Thêm sản phẩm</Link>
       </PageTitle>
       <form className="mb-5 grid gap-3 md:grid-cols-[1.4fr_1fr_auto]">
