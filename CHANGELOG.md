@@ -27,6 +27,18 @@ Lịch sử mã nguồn gốc: dự án được dựng từ `../hulako-website`
 ### Bước tiếp theo
 - Khi cần: `node tools/set-admin-password.mjs` (website thật).
 
+## [2026-12-03] — Sửa menu điện thoại chỉ hiện "Trang chủ"
+
+### Đã làm
+- **Lỗi** (chủ website chụp trên iPhone): bấm ☰ thì chỉ thấy dòng "Trang chủ", phần dưới là nội dung trang. Nguyên nhân: header có `backdrop-blur` (backdrop-filter) nên tạo khung chứa cho phần tử `fixed` bên trong. Bảng menu `fixed top-16 bottom-0` vì vậy bị giới hạn theo chiều cao header (~110px).
+- `src/components/site/MobileMenu.tsx`:
+  - Render bảng menu qua `createPortal(…, document.body)`, `z-50`, `overscroll-contain`.
+  - Mọi link trong menu đều `onClick={close}`. Trước đây bấm "Trang chủ" khi đang ở trang chủ thì đường dẫn không đổi nên menu không đóng, trông như "không có gì xảy ra".
+
+### Kiểm thử
+- Local 375px: menu nằm dưới `<body>`, top 64, cao 748/812, đủ 10 link. Bấm "Thiết bị" chuyển trang và menu đóng. Ở trang chủ bấm "Trang chủ" thì menu đóng.
+- Đã deploy Production.
+
 ## [2026-12-02] — Rà soát hiển thị điện thoại + máy tính toàn bộ trang công khai
 
 ### Đã làm
