@@ -36,7 +36,10 @@ function BuyButton({ link, productId, variantId }: { link: { channel: "shopee" |
   );
 }
 
-export function VariantPicker({ productId, productName, variants, paused, isSample }: { productId: string; productName: string; variants: VariantView[]; paused: boolean; isSample?: boolean }) {
+export type PriceView = { price: number | null; priceOriginal: number | null; rating: number | null; soldLabel: string; badge: string; promo: string };
+const vnd = (n: number) => `${n.toLocaleString("vi-VN")}₫`;
+
+export function VariantPicker({ productId, productName, variants, paused, isSample, priceInfo }: { productId: string; productName: string; variants: VariantView[]; paused: boolean; isSample?: boolean; priceInfo?: PriceView }) {
   const [vid, setVid] = useState(variants[0]?.id);
   const [img, setImg] = useState(0);
   const [openBox, setOpenBox] = useState(false);
@@ -48,28 +51,47 @@ export function VariantPicker({ productId, productName, variants, paused, isSamp
 
   const title = (
     <>
-      <h1 className="text-[30px] font-extrabold leading-tight tracking-tight sm:text-[40px] lg:text-[46px]">{productName}</h1>
+      {/* Tên dài (tên kiểu sàn TMĐT) → cỡ chữ nhỏ hơn để không tràn khung */}
+      <h1 className={productName.length > 60
+        ? "text-[21px] font-bold leading-snug sm:text-[24px] lg:text-[27px]"
+        : "text-[30px] font-extrabold leading-tight tracking-tight sm:text-[40px] lg:text-[46px]"}>
+        {priceInfo?.badge && <span className="mr-2 inline-block rounded bg-brand px-1.5 py-0.5 align-middle text-[13px] font-semibold text-white">{priceInfo.badge}</span>}
+        {productName}
+      </h1>
+      {priceInfo && (priceInfo.rating != null || priceInfo.soldLabel) && (
+        <p className="mt-2 flex items-center gap-3 text-[15px] text-ink-muted">
+          {priceInfo.rating != null && <span className="inline-flex items-center gap-1 font-semibold text-ink"><span className="text-[#F5A623]" aria-hidden>★</span>{priceInfo.rating.toFixed(1)}</span>}
+          {priceInfo.soldLabel && <span>{priceInfo.soldLabel} đã bán</span>}
+        </p>
+      )}
+      {priceInfo?.price != null && (
+        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-[#FAF6F2] px-4 py-3">
+          {priceInfo.priceOriginal != null && priceInfo.priceOriginal > priceInfo.price && <span className="text-[16px] text-ink-muted line-through">{vnd(priceInfo.priceOriginal)}</span>}
+          <span className="text-[28px] font-bold leading-none text-brand-dark">{vnd(priceInfo.price)}</span>
+          {priceInfo.priceOriginal != null && priceInfo.priceOriginal > priceInfo.price && <span className="rounded bg-brand px-1.5 py-0.5 text-[13px] font-semibold text-white">-{Math.round((1 - priceInfo.price / priceInfo.priceOriginal) * 100)}%</span>}
+          <span className="w-full text-xs text-ink-muted">Giá tham khảo — giá chính xác theo sàn tại thời điểm mua.</span>
+        </div>
+      )}
+      {priceInfo?.promo && <p className="mt-3 w-fit rounded border border-brand px-2 py-0.5 text-[14px] text-brand-dark">{priceInfo.promo}</p>}
       {isSample && <p className="mt-1 text-sm text-ink-muted lg:hidden">Sản phẩm minh họa</p>}
       {isSample && <span className="tag-sample mt-3 hidden lg:inline-flex">Sản phẩm minh họa</span>}
     </>
   );
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
-      <div className="lg:hidden">{title}</div>
-
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
       {/* Thư viện ảnh: điện thoại ảnh lớn + hàng thumbnail; máy tính thumbnail dọc bên trái */}
-      <div className="flex flex-col gap-3 lg:flex-row-reverse lg:gap-5">
-        <div className="relative aspect-[4/3] flex-1 overflow-hidden rounded-card bg-[#F1EEEA] lg:aspect-[636/514]">
-          {image ? <Image key={image.url} src={image.url} alt={image.alt} fill priority sizes="(max-width: 1024px) 100vw, 640px" className="object-cover" /> : <div className="flex h-full items-center justify-center text-ink-muted">Chưa có ảnh</div>}
+      <div className="flex min-w-0 flex-col gap-3 lg:flex-row-reverse lg:items-start lg:gap-4">
+        <div className="relative aspect-square w-full min-w-0 flex-1 overflow-hidden rounded-card border border-line bg-white">
+          {image ? <Image key={image.url} src={image.url} alt={image.alt} fill priority sizes="(max-width: 1024px) 100vw, 640px" className="object-contain" /> : <div className="flex h-full items-center justify-center text-ink-muted">Chưa có ảnh</div>}
           {paused && <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-sm font-semibold text-brand-dark">Tạm ngừng bán</span>}
         </div>
         {v && v.images.length > 1 && (
-          <ul className="grid grid-cols-3 gap-3 max-lg:[&>li:nth-child(n+4)]:hidden lg:flex lg:w-[112px] lg:flex-col" aria-label="Ảnh khác của phiên bản">
+          <ul className="grid grid-cols-5 gap-2 lg:flex lg:w-[88px] lg:shrink-0 lg:flex-col" aria-label="Ảnh khác của phiên bản">
             {v.images.slice(0, 5).map((im, n) => (
               <li key={im.url + n}>
                 <button type="button" onClick={() => setImg(n)} aria-label={`Xem ảnh: ${im.alt}`} aria-pressed={n === img}
-                  className={`relative block aspect-[4/3] w-full overflow-hidden rounded-xl border-2 bg-white lg:aspect-square ${n === img ? "border-brand" : "border-line hover:border-ink/30"}`}>
+                  className={`relative block aspect-square w-full overflow-hidden rounded-lg border-2 bg-white ${n === img ? "border-brand" : "border-line hover:border-ink/30"}`}>
                   <Image src={im.url} alt="" fill sizes="120px" className="object-cover" />
                 </button>
               </li>
@@ -79,7 +101,7 @@ export function VariantPicker({ productId, productName, variants, paused, isSamp
       </div>
 
       <div className="min-w-0">
-        <div className="hidden lg:block">{title}</div>
+        {title}
 
         {paused ? (
           <div className="mt-2 text-center lg:mt-6 lg:text-left">
@@ -95,12 +117,12 @@ export function VariantPicker({ productId, productName, variants, paused, isSamp
             {variants.length > 1 && (
               <fieldset className="mt-1 lg:mt-7">
                 <legend className="text-[19px] font-semibold lg:text-[21px]"><span className="lg:hidden">Chọn phiên bản</span><span className="hidden lg:inline">Phiên bản</span></legend>
-                <div className="mt-3 grid grid-cols-2 gap-3 lg:flex lg:flex-wrap">
+                <div className="mt-3 grid grid-cols-2 gap-2 xl:grid-cols-3">
                   {variants.map((x) => {
                     const on = x.id === v.id;
                     return (
-                      <label key={x.id} className={`flex min-h-[52px] cursor-pointer items-center justify-center gap-2.5 rounded-[10px] border px-4 text-[16px] font-medium transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand lg:min-w-[270px] lg:text-[19px] ${on ? "border-brand bg-brand-soft text-brand-dark" : "border-line bg-white hover:border-ink/30"}`}>
-                        <input type="radio" name="variant" value={x.id} checked={on} onChange={() => { setVid(x.id); setImg(0); }} className="h-5 w-5 accent-[#FA6803] lg:sr-only" />
+                      <label key={x.id} className={`flex min-h-[48px] cursor-pointer items-center gap-2 rounded-[8px] border px-3 py-2 text-left text-[14px] font-medium leading-snug transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand sm:text-[15px] ${on ? "border-brand bg-brand-soft text-brand-dark" : "border-line bg-white hover:border-ink/30"}`}>
+                        <input type="radio" name="variant" value={x.id} checked={on} onChange={() => { setVid(x.id); setImg(0); }} className="sr-only" />
                         {x.name}
                       </label>
                     );

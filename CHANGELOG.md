@@ -27,6 +27,24 @@ Lịch sử mã nguồn gốc: dự án được dựng từ `../hulako-website`
 ### Bước tiếp theo
 - Khi cần: `node tools/set-admin-password.mjs` (website thật).
 
+## [2026-12-02] — Sửa vỡ bố cục trang chi tiết sản phẩm (máy tính + điện thoại)
+
+### Đã làm
+- **Lỗi:** trang sản phẩm thật (tên 119 ký tự, 8 phiên bản) trên máy tính 1521px có lưới `lg:grid-cols-[1.1fr_1fr]`. Vì không có `minmax(0, …)`, cột ảnh giãn thành 1311px còn cột tên chỉ 89px; trang tràn ngang (scrollWidth 1662).
+- `src/components/VariantPicker.tsx`:
+  - Lưới `minmax(0,1fr) minmax(0,1fr)`, khung ảnh `min-w-0`.
+  - Ảnh vuông `object-contain` nền trắng (ảnh Shopee có chữ, không cắt); ảnh nhỏ vuông, 5 ảnh/hàng trên điện thoại.
+  - Tên > 60 ký tự → cỡ chữ 21/24/27px.
+  - Nút phiên bản: lưới 2 cột (3 cột từ xl), chữ xuống dòng được, bỏ `min-w-[270px]`.
+  - Điện thoại: ảnh lên đầu, tên/giá ở dưới (giống Shopee).
+  - Thêm khối giá kiểu Shopee (giá gạch, giá, -%, sao, đã bán, nhãn, ưu đãi) khi sản phẩm đã nhập các ô này, kèm câu "giá tham khảo".
+- Trang chi tiết truyền `priceInfo`; breadcrumb cắt tên dài.
+- `src/components/Tabs.tsx`: tab co giãn trên điện thoại (không tràn).
+
+### Kiểm thử
+- Local (sản phẩm thử tên dài + 8 phiên bản): 1009px → 2 cột 452/452; 1520px → 692/692, ảnh 588px; điện thoại 375px không phần tử nào tràn.
+- Production, sản phẩm thật trong Chrome 1521px: 2 cột 700/700, scrollWidth = 1521 (hết tràn).
+
 ## [2026-12-01] — Thẻ sản phẩm kiểu Shopee, menu "Tất cả sản phẩm", sửa ảnh Shopee bị lỗi
 
 ### Đã làm
