@@ -106,11 +106,11 @@ export default async function HomePage() {
       {setups.length > 0 && (
         <section className="container-page pt-12" aria-labelledby="goc-live">
           <Link href="/goc-livestream" className="card group flex items-center gap-4 p-3 transition hover:border-brand sm:hidden">
-            <div className="relative aspect-[432/162] w-1/2 shrink-0 overflow-hidden rounded-xl">
+            <div className="relative aspect-[432/162] w-[45%] shrink-0 overflow-hidden rounded-xl">
               <Image src={setups[0].coverUrl ?? home.heroImage} alt="" fill sizes="50vw" className="object-cover" />
             </div>
-            <span id="goc-live" className="flex-1 text-[22px] font-bold leading-tight">Góc livestream thực tế</span>
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-brand text-brand"><Icon name="arrow" size={22} /></span>
+            <span id="goc-live" className="min-w-0 flex-1 text-[19px] font-bold leading-tight min-[400px]:text-[22px]">Góc livestream thực tế</span>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-brand text-brand"><Icon name="arrow" size={20} /></span>
           </Link>
           <div className="hidden items-end justify-between gap-4 sm:flex">
             <h2 className="h-section">Góc livestream thực tế</h2>

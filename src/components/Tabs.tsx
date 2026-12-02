@@ -9,7 +9,7 @@ export function Tabs({ tabs }: { tabs: { label: string; content: React.ReactNode
   const move = (d: number) => { const n = (i + d + tabs.length) % tabs.length; setI(n); refs.current[n]?.focus(); };
   return (
     <div className="card overflow-hidden">
-      <div role="tablist" aria-label="Thông tin sản phẩm" className="flex gap-1 overflow-x-auto border-b border-line px-2 sm:gap-8 sm:px-6"
+      <div role="tablist" aria-label="Thông tin sản phẩm" className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-b border-line px-2 sm:gap-8 sm:px-6"
         onKeyDown={(e) => { if (e.key === "ArrowRight") move(1); if (e.key === "ArrowLeft") move(-1); }}>
         {tabs.map((t, n) => (
           <button key={t.label} ref={(el) => { refs.current[n] = el; }} role="tab" type="button" id={`${id}-t${n}`} aria-controls={`${id}-p${n}`}

@@ -216,7 +216,7 @@ export function FilterChips({ label, param, options, current, base, params, allL
   return (
     <nav aria-label={label} className="min-w-0">
       {!hideLabel && <p className="mb-2 text-sm font-semibold text-ink-muted">{label}</p>}
-      <ul className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-1">
+      <ul className="-mx-1 flex gap-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-1 pb-1">
         <li><Link href={href(undefined)} className={`chip shrink-0 ${!current ? "chip-active" : ""}`} aria-current={!current ? "true" : undefined}>{allLabel}</Link></li>
         {options.map((o) => (
           <li key={o.value}><Link href={href(o.value)} className={`chip shrink-0 whitespace-nowrap ${current === o.value ? "chip-active" : ""}`} aria-current={current === o.value ? "true" : undefined}>{o.label}</Link></li>

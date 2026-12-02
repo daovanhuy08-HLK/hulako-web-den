@@ -22,7 +22,7 @@ export default async function AboutPage() {
       <section className="relative lg:hidden">
         <div className="relative aspect-[941/740]"><Image src={img} alt={c.aboutImageAlt ?? ""} fill priority sizes="100vw" className="object-cover" /></div>
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-paper to-transparent" />
-        <div className="absolute left-4 top-4"><h1 className="text-[36px] font-extrabold tracking-tight">Về HULAKO</h1><span className="accent-bar mt-1" /></div>
+        <div className="absolute left-3 top-3 rounded-xl bg-paper/90 px-3 pb-2 pt-1 shadow-sm backdrop-blur-sm"><h1 className="text-[32px] font-extrabold tracking-tight">Về HULAKO</h1><span className="accent-bar mt-1" /></div>
       </section>
 
       <div className="container-page lg:pt-10">

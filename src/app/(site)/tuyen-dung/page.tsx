@@ -57,13 +57,13 @@ export default async function JobsPage({ searchParams }: { searchParams: SP }) {
           {anySample && <span className="absolute left-5 top-5 rounded-md bg-white/90 px-3 py-1 text-[15px] text-ink-soft">Dữ liệu minh họa</span>}
         </div>
         <div>
-          <h1 className="-mt-10 text-[34px] font-extrabold leading-tight tracking-tight sm:text-[46px] lg:mt-6 lg:text-[58px]">Cơ hội làm việc tại HULAKO</h1>
+          <h1 className="relative z-10 -mt-10 text-[34px] font-extrabold leading-tight tracking-tight sm:text-[46px] lg:mt-6 lg:text-[58px]">Cơ hội làm việc tại HULAKO</h1>
           <span className="accent-bar mt-5 hidden !w-32 lg:block" />
           {anySample && <span className="tag-sample mt-3 lg:hidden">Giao diện minh họa</span>}
           {depts.length > 0 && (
             <ul className="mt-6 grid grid-cols-3 gap-3 sm:flex lg:mt-12" aria-label="Bộ phận">
-              <li><Link href="/tuyen-dung" aria-current={!dept ? "true" : undefined} className={`chip w-full justify-center !rounded-xl !min-h-[54px] sm:!px-9 sm:!text-[19px] ${!dept ? "chip-active" : ""}`}>Tất cả</Link></li>
-              {depts.map((d) => <li key={d}><Link href={`/tuyen-dung?bo_phan=${d}`} aria-current={dept === d ? "true" : undefined} className={`chip w-full justify-center !rounded-xl !min-h-[54px] sm:!px-9 sm:!text-[19px] ${dept === d ? "chip-active" : ""}`}>{DEPTS[d]?.label ?? d}</Link></li>)}
+              <li><Link href="/tuyen-dung" aria-current={!dept ? "true" : undefined} className={`chip w-full justify-center !rounded-xl !min-h-[54px] !px-2 sm:!px-9 sm:!text-[19px] ${!dept ? "chip-active" : ""}`}>Tất cả</Link></li>
+              {depts.map((d) => <li key={d}><Link href={`/tuyen-dung?bo_phan=${d}`} aria-current={dept === d ? "true" : undefined} className={`chip w-full justify-center !rounded-xl !min-h-[54px] !px-2 sm:!px-9 sm:!text-[19px] ${dept === d ? "chip-active" : ""}`}>{DEPTS[d]?.label ?? d}</Link></li>)}
             </ul>
           )}
           <ul className="mt-6 space-y-5 lg:mt-10 lg:space-y-9">

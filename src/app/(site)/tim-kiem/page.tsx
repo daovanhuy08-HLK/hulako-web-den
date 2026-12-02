@@ -53,11 +53,11 @@ function BigResult({ i }: { i: SearchItem }) {
 
 function RowResult({ i }: { i: SearchItem }) {
   return (
-    <article className="card relative flex gap-4 p-2.5 sm:p-3">
-      <div className="w-[48%] shrink-0 overflow-hidden rounded-xl sm:w-[45%]"><Cover src={i.image} alt={i.imageAlt || i.title} ratio="aspect-[366/240]" sizes="(max-width:640px) 48vw, 370px" /></div>
+    <article className="card relative flex gap-3 p-2.5 sm:gap-4 sm:p-3">
+      <div className="w-[34%] shrink-0 overflow-hidden rounded-xl sm:w-[40%]"><Cover src={i.image} alt={i.imageAlt || i.title} ratio="aspect-square sm:aspect-[366/240]" sizes="(max-width:640px) 34vw, 370px" /></div>
       <div className="flex min-w-0 flex-1 flex-col py-1 pr-1">
         <div><TypeTag t={i.type} /></div>
-        <h2 className="mt-2 text-[19px] font-extrabold leading-snug sm:text-[24px]"><Link href={i.url} className="after:absolute after:inset-0">{i.title}</Link></h2>
+        <h2 className="mt-2 line-clamp-3 text-[16px] font-bold leading-snug sm:line-clamp-none sm:text-[22px]"><Link href={i.url} className="after:absolute after:inset-0">{i.title}</Link></h2>
         <p className="mt-1.5 line-clamp-3 hidden text-[15px] text-ink-soft sm:block">{i.summary}</p>
         <span className="btn-primary btn-sm mt-auto hidden w-fit sm:inline-flex">Xem chi tiết <Icon name="arrow" size={18} /></span>
       </div>
@@ -116,7 +116,7 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
     <div className="container-page py-7 lg:py-10">
       <h1 className="h-page">Kết quả tìm kiếm</h1>
       <div className="mt-5 lg:mt-7"><SearchInput q={q} type={type} /></div>
-      <nav aria-label="Loại nội dung" className="mt-5 flex gap-2.5 overflow-x-auto pb-1 sm:gap-5">
+      <nav aria-label="Loại nội dung" className="mt-5 flex gap-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-1 sm:gap-5">
         {TYPES.map((t) => (
           <Link key={t.label} href={tabHref(t.value)} aria-current={t.value === type ? "true" : undefined}
             className={`inline-flex min-h-[46px] shrink-0 items-center rounded-lg border px-5 text-[16px] sm:px-8 sm:text-[19px] ${t.value === type ? "border-brand bg-brand font-semibold text-white" : "border-line bg-white hover:border-brand"}`}>{t.label}</Link>

@@ -27,6 +27,22 @@ Lịch sử mã nguồn gốc: dự án được dựng từ `../hulako-website`
 ### Bước tiếp theo
 - Khi cần: `node tools/set-admin-password.mjs` (website thật).
 
+## [2026-12-02] — Rà soát hiển thị điện thoại + máy tính toàn bộ trang công khai
+
+### Đã làm
+- Quét tự động 17 trang trên production (iframe cùng nguồn trong Chrome) ở 4 khổ: 375 / 768 / 1280 / 1521px. Đo tràn ngang, phần tử lố khung, ảnh hỏng. Chụp ảnh 16 trang ở khổ điện thoại.
+- **Lỗi lớn (mọi trang, điện thoại + tablet):** trang rộng 666px trên màn 360px. Nguyên nhân: chữ ẩn `sr-only` "(mở tab mới)" (`position:absolute`) trong dải "Liên hệ nhanh" thoát khỏi vùng cuộn vì `ul` không phải khung định vị. Sửa: thêm `relative` cho `ul` trong `src/components/site/Channels.tsx`. Sau sửa: 17/17 trang không tràn ở 375 và 768px.
+- Trang chủ: thẻ "Góc livestream thực tế" lố 13px ở màn 360px. Ảnh 45%, chữ 19px, `min-w-0`, nút 40px.
+- `.chip` thêm `whitespace-nowrap` (nút "Tất cả", "Nội dung", "Vận hành" không còn gãy 2 dòng). Nút bộ phận ở Tuyển dụng dùng `!px-2` trên điện thoại.
+- Tuyển dụng: dòng đầu tiêu đề bị ảnh đè (ảnh `relative` vẽ trên h1 `-mt-10`). Thêm `relative z-10`.
+- Về HULAKO (điện thoại): tiêu đề trên ảnh có nền `bg-paper/90` cho dễ đọc.
+- Tìm kiếm (điện thoại): thẻ kết quả ảnh vuông 34%, tiêu đề 16px, 3 dòng (trước đây tên dài bị dồn mỗi dòng 1 chữ).
+- Ẩn thanh cuộn xám của các hàng nút lọc cuộn ngang (Thiết bị, Hỗ trợ, Tìm kiếm, Tabs, ui).
+
+### Kiểm thử
+- Production sau 5 lần deploy: 375/768px 17/17 trang tràn 0px; 1280/1521px không lỗi. Trang chủ 360px và 375px vừa khít.
+- Ảnh "hỏng" lúc đầu ở 768px không lặp lại khi kiểm tra lại (ảnh xử lý lần đầu của Vercel Image chậm), không phải lỗi.
+
 ## [2026-12-02] — Sửa vỡ bố cục trang chi tiết sản phẩm (máy tính + điện thoại)
 
 ### Đã làm

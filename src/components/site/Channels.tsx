@@ -32,7 +32,7 @@ export function ChannelButtons({ ch, className = "", compact = false, phone }: {
     ? "inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white px-3 text-[13px] font-semibold text-ink transition hover:border-brand hover:text-brand-dark"
     : "btn-line btn-sm gap-2";
   return (
-    <ul className={`flex gap-2 ${compact ? "flex-nowrap" : "flex-wrap"} ${className}`} aria-label="Kênh liên hệ của HULAKO">
+    <ul className={`relative flex gap-2 ${compact ? "flex-nowrap" : "flex-wrap"} ${className}`} aria-label="Kênh liên hệ của HULAKO">
       {compact && phone && (
         <li className="shrink-0">
           <a href={telHref(phone)} className={`${btn} !border-brand !bg-brand !text-white hover:!bg-brand-dark`}>

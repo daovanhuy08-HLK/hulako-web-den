@@ -56,7 +56,7 @@ export default async function SupportPage({ searchParams }: { searchParams: SP }
 
       <div className="container-page">
         {/* Điện thoại: pill nhóm (ảnh 012) */}
-        <ul className="-mx-1 flex gap-2.5 overflow-x-auto px-1 pb-1 lg:hidden" aria-label="Nhóm câu hỏi">
+        <ul className="-mx-1 flex gap-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-1 pb-1 lg:hidden" aria-label="Nhóm câu hỏi">
           {FAQ_TOPICS.map((t) => <li key={t.value}><Link href={href({ chu_de: topic === t.value ? undefined : t.value })} className={`chip whitespace-nowrap ${topic === t.value ? "chip-active" : ""}`}>{t.label}</Link></li>)}
         </ul>
 

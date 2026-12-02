@@ -59,7 +59,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: SP 
       </div>
 
       {/* Điện thoại: pill danh mục (ảnh 002) */}
-      <ul className="-mx-1 mt-5 flex gap-2.5 overflow-x-auto px-1 pb-1 lg:hidden" aria-label="Danh mục">
+      <ul className="-mx-1 mt-5 flex gap-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-1 pb-1 lg:hidden" aria-label="Danh mục">
         <li><Link href={qs({ ...params, danh_muc: undefined })} className={`chip whitespace-nowrap ${!category ? "chip-active" : ""}`}>Tất cả</Link></li>
         {categories.map((c) => <li key={c.id}><Link href={qs({ ...params, danh_muc: c.slug })} className={`chip whitespace-nowrap ${category === c.slug ? "chip-active" : ""}`}>{c.name}</Link></li>)}
       </ul>
