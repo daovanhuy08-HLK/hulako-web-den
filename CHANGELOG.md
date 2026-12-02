@@ -27,7 +27,7 @@ Lịch sử mã nguồn gốc: dự án được dựng từ `../hulako-website`
 ### Bước tiếp theo
 - Khi cần: `node tools/set-admin-password.mjs` (website thật).
 
-## [2026-12-03] — Menu website: "Thiết bị" → "Tất cả sản phẩm"
+## [2026-12-02] — Menu website: "Thiết bị" → "Tất cả sản phẩm"
 
 ### Đã làm
 - Đổi chữ ở menu chính (máy tính và điện thoại, `src/components/site/Header.tsx`), chân trang (`Footer.tsx`), breadcrumb trang danh sách và chi tiết sản phẩm. Đường dẫn `/thiet-bi` giữ nguyên (không mất SEO, link cũ vẫn chạy).
@@ -36,7 +36,7 @@ Lịch sử mã nguồn gốc: dự án được dựng từ `../hulako-website`
 ### Kiểm thử
 - Màn 1024px: menu vẫn 1 dòng, không tràn. Đã deploy; trang chủ production có "Tất cả sản phẩm".
 
-## [2026-12-03] — Sửa menu điện thoại chỉ hiện "Trang chủ"
+## [2026-12-02] — Sửa menu điện thoại chỉ hiện "Trang chủ"
 
 ### Đã làm
 - **Lỗi** (chủ website chụp trên iPhone): bấm ☰ thì chỉ thấy dòng "Trang chủ", phần dưới là nội dung trang. Nguyên nhân: header có `backdrop-blur` (backdrop-filter) nên tạo khung chứa cho phần tử `fixed` bên trong. Bảng menu `fixed top-16 bottom-0` vì vậy bị giới hạn theo chiều cao header (~110px).
