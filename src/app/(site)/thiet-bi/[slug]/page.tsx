@@ -71,7 +71,7 @@ export default async function ProductPage({ params }: P) {
 
   return (
     <div className="container-page py-5 lg:py-7">
-      <Breadcrumbs className="hidden lg:block [&_li:last-child]:max-w-[50ch] [&_li:last-child]:truncate" items={[{ href: "/thiet-bi", label: "Thiết bị" }, ...(category ? [{ href: `/thiet-bi?danh_muc=${category.slug}`, label: category.name }] : []), { label: product.name }]} />
+      <Breadcrumbs className="hidden lg:block [&_li:last-child]:max-w-[50ch] [&_li:last-child]:truncate" items={[{ href: "/thiet-bi", label: "Tất cả sản phẩm" }, ...(category ? [{ href: `/thiet-bi?danh_muc=${category.slug}`, label: category.name }] : []), { label: product.name }]} />
       <VariantPicker productId={product.id} productName={product.name} paused={paused} isSample={product.isSample}
         priceInfo={{ price: product.price, priceOriginal: product.priceOriginal, rating: product.rating, soldLabel: product.soldLabel, badge: product.badge, promo: product.promo }}
         variants={variants.map((v) => ({ id: v.id, sku: v.sku, name: v.name, status: v.status, components: v.components, specs: v.specs, images: v.images, links: v.links }))} />

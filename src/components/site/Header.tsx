@@ -10,7 +10,7 @@ import { ChannelButtons } from "./Channels";
 export const MAIN_NAV = [
   { href: "/", label: "Trang chủ" },
   { href: "/ve-hulako", label: "Về HULAKO" },
-  { href: "/thiet-bi", label: "Thiết bị" },
+  { href: "/thiet-bi", label: "Tất cả sản phẩm" },
   { href: "/goc-livestream", label: "Góc livestream" },
   { href: "/kien-thuc", label: "Kiến thức", also: ["/tin-tuc"] },
   { href: "/ho-tro", label: "Hỗ trợ" },

@@ -52,7 +52,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: SP 
 
   return (
     <div className="container-page py-6 lg:py-8">
-      <Breadcrumbs items={[{ label: "Thiết bị" }]} className="hidden lg:block" />
+      <Breadcrumbs items={[{ label: "Tất cả sản phẩm" }]} className="hidden lg:block" />
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <h1 className="h-page">Thiết bị livestream</h1>
         <div className="lg:w-[475px]"><SearchBox action="/thiet-bi" placeholder="Tìm thiết bị..." defaultValue={q} extra={{ danh_muc: category, nhu_cau: useCase }} /></div>

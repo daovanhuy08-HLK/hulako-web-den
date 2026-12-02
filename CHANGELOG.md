@@ -27,6 +27,15 @@ Lịch sử mã nguồn gốc: dự án được dựng từ `../hulako-website`
 ### Bước tiếp theo
 - Khi cần: `node tools/set-admin-password.mjs` (website thật).
 
+## [2026-12-03] — Menu website: "Thiết bị" → "Tất cả sản phẩm"
+
+### Đã làm
+- Đổi chữ ở menu chính (máy tính và điện thoại, `src/components/site/Header.tsx`), chân trang (`Footer.tsx`), breadcrumb trang danh sách và chi tiết sản phẩm. Đường dẫn `/thiet-bi` giữ nguyên (không mất SEO, link cũ vẫn chạy).
+- Tiêu đề trang (h1 "Thiết bị livestream") và tiêu đề SEO giữ nguyên.
+
+### Kiểm thử
+- Màn 1024px: menu vẫn 1 dòng, không tràn. Đã deploy; trang chủ production có "Tất cả sản phẩm".
+
 ## [2026-12-03] — Sửa menu điện thoại chỉ hiện "Trang chủ"
 
 ### Đã làm

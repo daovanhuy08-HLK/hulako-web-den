@@ -18,7 +18,7 @@ export async function Footer() {
         <nav aria-label="Khám phá">
           <h2 className="text-[15px] font-bold">Khám phá</h2>
           <ul className="mt-4 space-y-2.5 text-[15px] text-ink-soft">
-            <li><Link href="/thiet-bi" className="hover:text-brand">Thiết bị</Link></li>
+            <li><Link href="/thiet-bi" className="hover:text-brand">Tất cả sản phẩm</Link></li>
             <li><Link href="/goc-livestream" className="hover:text-brand">Góc livestream</Link></li>
             <li><Link href="/chon-den" className="hover:text-brand">Chọn đèn theo phòng</Link></li>
             <li><Link href="/kien-thuc" className="hover:text-brand">Kiến thức</Link></li>
